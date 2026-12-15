@@ -1,4 +1,4 @@
 ma_san_pham,ten_san_pham,ma_ban_ve,don_vi_tinh,khoi_luong_kg,trang_thai,nguon_tham_khao
-SP-001,"Trục bậc TB-01, dài 250 mm",BV-TB01-R2,chiếc,2.1,đang dùng,"Bản vẽ giả định, ca mẫu"
-SP-002,"Trục bậc TB-02, dài 320 mm",BV-TB02-R1,chiếc,2.7,đang dùng,"Bản vẽ giả định, ca mẫu"
-SP-003,"Trục bậc TB-03, dài 200 mm",BV-TB03-R1,chiếc,1.7,đang dùng,"Bản vẽ giả định, ca mẫu"
+SP-001,Nước tinh khiết chai 350 ml,SP-N350,chai,0.37,đang dùng,"Giả định – nhóm kiểm chứng, thay bằng số liệu có nguồn"
+SP-002,Nước tinh khiết chai 500 ml,SP-N500,chai,0.52,đang dùng,"Giả định – nhóm kiểm chứng, thay bằng số liệu có nguồn"
+SP-003,"Nước tinh khiết chai 1,5 lít",SP-N1500,chai,1.55,đang dùng,"Giả định – nhóm kiểm chứng, thay bằng số liệu có nguồn"
