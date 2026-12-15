@@ -1,4 +1,10 @@
+import os
+
+import plotly.express as px
 import streamlit as st
+
+from db.database import BASE_DIR
+from services import equipment as E, kpi as K, quality as Q
 
 from ui import require_role, show_error  # noqa: F401
 
@@ -13,3 +19,27 @@ st.title("M7 Dashboard KPI")
 # Gọi hàm nghiệp vụ qua show_error(...) để lỗi quy tắc hiện thành thông báo.
 
 st.info("Trang đang xây dựng (Buổi 5).")
+
+k = K.kpi_summary()
+c = st.columns(4)                                       # 4 thẻ chỉ số trên một hàng
+c[0].metric("Thành phẩm đạt", k["thanh_pham_dat"])
+c[1].metric("Tỷ lệ lỗi", f"{k['ty_le_loi']:.1%}")
+c[2].metric("Giao đúng hạn", "-" if k["ty_le_dung_han"] is None else f"{k['ty_le_dung_han']:.0%}")
+c[3].metric("Lead time TB (giờ)",
+            "-" if k["lead_time_tb_phut"] is None else f"{k['lead_time_tb_phut'] / 60:.1f}")
+st.bar_chart(k["lenh_theo_trang_thai"])
+
+tu, den = E.production_window()
+if tu:
+    st.subheader("OEE theo trạm")
+    st.plotly_chart(px.bar(E.oee_all(tu, den), x="ma_tram", y="OEE", range_y=[0, 1]),
+                    width="stretch")
+st.subheader("Tỷ lệ lỗi theo trạm")
+st.dataframe(Q.defect_rate_by_station(), width="stretch", hide_index=True)
+st.subheader("Kết quả từng lệnh")
+res = K.order_results()
+st.dataframe(res, width="stretch", hide_index=True)
+if st.button("Xuất báo cáo về ERP (CSV)"):
+    path = os.path.join(BASE_DIR, "data", "bao_cao_erp.csv")
+    K.export_erp_report(path)
+    st.success(f"Đã lưu {path}")

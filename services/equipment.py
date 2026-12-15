@@ -4,6 +4,7 @@ import pandas as pd
 from db.database import execute, query_df
 from services.common import minutes_between, to_dt
 
+
 def record_downtime(ma_tb, bat_dau, ket_thuc, ma_nguyen_nhan, ma_lsx=None, ghi_chu=None):
     # TODO Buổi 4: viết hàm record_downtime theo danh mục hàm (Bước 5, mục 4).
     if to_dt(ket_thuc) <= to_dt(bat_dau):
@@ -11,6 +12,7 @@ def record_downtime(ma_tb, bat_dau, ket_thuc, ma_nguyen_nhan, ma_lsx=None, ghi_c
     return execute("""INSERT INTO dung_may (ma_tb, ma_lsx, thoi_diem_bat_dau, thoi_diem_ket_thuc,
                       ma_nguyen_nhan, ghi_chu) VALUES (?,?,?,?,?,?)""",
                    (ma_tb, ma_lsx, bat_dau, ket_thuc, ma_nguyen_nhan, ghi_chu))
+
 
 def downtime_summary():
     """Tổng phút dừng theo trạm và nguyên nhân."""
@@ -24,9 +26,11 @@ def downtime_summary():
     return df.groupby(["ma_tram", "ma_nguyen_nhan", "ten"], as_index=False)["phut"].sum()
 
 
+
 def _overlap(a0, a1, b0, b1):
     s, e = max(to_dt(a0), to_dt(b0)), min(to_dt(a1), to_dt(b1))
     return max(0.0, (e - s).total_seconds() / 60)
+
 
 def calc_oee(ma_tram, tu, den):
     """OEE = A x P x Q của một trạm trong khoảng [tu, den].
@@ -62,9 +66,11 @@ JOIN quy_trinh q ON q.ma_san_pham = l.ma_san_pham AND q.ma_tram = n.ma_tram
             "A": round(A, 4), "P": round(Pf, 4), "Q": round(Q, 4), "OEE": round(A * Pf * Q, 4)}
 
 
+
 def oee_all(tu, den):
     stations = query_df("SELECT ma_tram FROM tram ORDER BY thu_tu_tren_day_chuyen")["ma_tram"]
     return pd.DataFrame([calc_oee(s, tu, den) for s in stations])
+
 
 def production_window():
     """Khoảng thời gian từ lúc trạm đầu bắt đầu đến lúc công đoạn cuối kết thúc (mặc định để tính OEE)."""
